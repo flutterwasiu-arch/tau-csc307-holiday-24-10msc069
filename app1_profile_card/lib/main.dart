@@ -46,10 +46,86 @@ class ProfileScreen extends StatelessWidget {
       appBar: AppBar(
         title: const Text('Student Digital ID'),
         actions: [
+          const Icon(Icons.light_mode),
           Switch(value: isDark, onChanged: onThemeChanged),
+          const Icon(Icons.dark_mode),
+          const SizedBox(width: 12),
         ],
       ),
-      body: const Center(child: Text('Profile coming next')),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.all(16),
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 600),
+            child: Column(
+              children: [
+                const CircleAvatar(
+                  radius: 60,
+                  child: Text('WM', style: TextStyle(fontSize: 40)),
+                ),
+                const SizedBox(height: 16),
+                Text(
+                  'Wasiu Mubarak Ayomide',
+                  textAlign: TextAlign.center,
+                  style: Theme.of(context).textTheme.headlineSmall,
+                ),
+                const SizedBox(height: 16),
+                const Card(
+                  child: Column(
+                    children: [
+                      ListTile(
+                        leading: Icon(Icons.badge),
+                        title: Text('Matric No.'),
+                        subtitle: Text('24/10MSC069'),
+                      ),
+                      ListTile(
+                        leading: Icon(Icons.school),
+                        title: Text('Department'),
+                        subtitle: Text('Computer Science'),
+                      ),
+                      ListTile(
+                        leading: Icon(Icons.stairs),
+                        title: Text('Level'),
+                        subtitle: Text('300 Level'),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 8),
+                const Card(
+                  child: ListTile(
+                    leading: Icon(Icons.person),
+                    title: Text('About me'),
+                    subtitle: Text('THINK BEYOND LIMITS. LEARN WITHOUT BOUNDARIES. BUILD FOR IMPACT'),
+                  ),
+                ),
+                const SizedBox(height: 8),
+                const Card(
+                  child: Column(
+                    children: [
+                      ListTile(
+                        leading: Icon(Icons.email),
+                        title: Text('Email'),
+                        subtitle: Text('flutterwasiu@gmail.com'),
+                      ),
+                      ListTile(
+                        leading: Icon(Icons.phone),
+                        title: Text('Phone'),
+                        subtitle: Text('+234 7032836928'),
+                      ),
+                      ListTile(
+                        leading: Icon(Icons.code),
+                        title: Text('GitHub'),
+                        subtitle: Text('flutterwasiu-arch'),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
     );
   }
 }
