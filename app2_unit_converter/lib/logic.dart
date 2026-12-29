@@ -48,3 +48,22 @@ double _convertTemperature(String from, String to, double value) {
       return celsius;
   }
 }
+const gradePoints = {'A': 5, 'B': 4, 'C': 3, 'D': 2, 'E': 1, 'F': 0};
+
+class Course {
+  final String name;
+  final int units;
+  final String grade;
+  const Course(this.name, this.units, this.grade);
+}
+
+double calculateGpa(List<Course> courses) {
+  int totalUnits = 0;
+  int totalPoints = 0;
+  for (final c in courses) {
+    totalUnits += c.units;
+    totalPoints += c.units * gradePoints[c.grade]!;
+  }
+  if (totalUnits == 0) return 0;
+  return totalPoints / totalUnits;
+}
