@@ -15,3 +15,12 @@ A few resources to get you started if this is your first Flutter project:
 For help getting started with Flutter development, view the
 [online documentation](https://docs.flutter.dev/), which offers tutorials,
 samples, guidance on mobile development, and a full API reference.
+# App 4: Offline Notes & Task Manager
+
+Notes and tasks app that keeps its data after restarts.
+
+## Features
+- Create, read, update and delete notes
+- Each note has a title, body, timestamp, pin status and done status
+- Real-time search by title or content
+- Data saved locally with shared_preferences (JSON encoded)
